@@ -1,0 +1,110 @@
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.1
+=========================================================================
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).
+- Nothing else.  DIAL2FA installs no runtimes, no Python, no registry
+  entries.  It only uses Windows' own system files and the BBS.
+- Users need an authenticator app on their phone.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIAL2FA-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIAL2FA-v0.1.zip into C:\BBSV10, keeping folders.
+3. Start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIAL2FA.DLL   the module
+    DIAL2FA.MDF   module definition
+    DIAL2FA.MSG   options and text (the BBS builds DIAL2FA.MCV from it)
+In C:\BBSV10\DIAL2FA (everything else):
+    DIAL2FA.TXT   this guide          DIAL2FA.RLN  release notes
+    DIALUNIN.EXE  uninstaller (installer version only)
+Created by the module on first start:
+    DIAL2FA.DAT   user 2FA records    DIAL2FA.KEY  encryption key
+    DIAL2FA.CFG   settings saved from the sysop screen
+    DIAL2FA.LOG   event log
+
+CHECK IT LOADED
+In the audit trail at startup look for:
+    2FA MODULE LOADED     (every start)
+    2FA NEW KEY FILE      (first start only)
+    2FA NEW DATABASE      (first start only)
+
+LET USERS SET IT UP (recommended)
+In the Menu Tree editor add a module page for "Two-Factor Login (DIAL)",
+for example in your Account or Settings menu.  The logon check works
+even without this page, but users need it to turn 2FA on.
+
+FIRST TEST (safe order)
+Out of the box: mode is OPTIONAL; Sysop accounts must use 2FA but get
+3 logons of grace first.
+1. Log on as a test user, open the module page, press S.
+2. Scan the QR code with the app (or type the key), enter the code.
+   Write down the backup codes.
+3. Log off and back on.  After the password you are asked for a code.
+   Try a wrong code, a right code, and a backup code.
+4. Log on as Sysop, open the module page:
+     C  settings screen (arrows to move, SPACE to change, SAVE + ENTER)
+     U  reset a user's 2FA
+     L  list users with 2FA
+5. Set up 2FA on your own Sysop account before the grace logons run out.
+
+SETTINGS
+Sysop screen (C) or CNF > Configuration Options > DIAL2FA:
+  2FA mode           OFF / OPTIONAL / REQUIRED
+  Require sysops     force 2FA for master-key accounts
+  Require key        users with this key must use 2FA
+  Exempt key         users with this key are never asked
+  Grace logons       logons allowed before setup is forced
+  Code digits        6 or 8           Seconds per code   30 or 60
+  Clock drift        steps accepted either side of now
+  Block code reuse   a code can only log on once
+  Clock offset       seconds added if the PC clock is off
+  Wrong codes        allowed per logon before disconnect
+  Lockout after      failed logons in a row (0 = never)
+  Lockout minutes    how long a lockout lasts
+  Issuer name        name shown in the phone app (no spaces)
+  Show QR code       OFF / ANSI callers / ALWAYS
+  QR style           BRIGHT (white on black) or BGWHITE
+  QR border          blank border width
+  Show secret        show the key typed out
+  Secret bytes       10-32 (20 recommended)
+  Backup codes       on/off, how many, users may regenerate
+  User disable       users may turn 2FA off when not required
+  Audit trail / Log file / Logon reminder
+CNF only: data folder (DATADIR), let the screen override CNF (USEFSD),
+key for sysop functions (CFGKEY, default SYSOP), extra passphrase
+(ENCKEY - set once, never change).  All text is in Edit Text Blocks.
+
+IF SOMEONE IS LOCKED OUT
+- One user: Sysop opens the module page, presses U, types the User-ID.
+- Yourself: stop the BBS, set 2FA mode to OFF in CNF, start the BBS,
+  reset your account with U, then set the mode back.
+- Everything: stop the BBS and delete C:\BBSV10\DIAL2FA\DIAL2FA.DAT.
+
+BACKUP
+Back up the whole C:\BBSV10\DIAL2FA folder.  DIAL2FA.DAT is useless
+without DIAL2FA.KEY.
+
+UPGRADING
+Stop the BBS and run the newer DIAL2FA-Setup.exe.  Your data folder and
+your edited DIAL2FA.MSG are kept (the new MSG is saved as
+DIAL2FA\DIAL2FA.MSG.NEW for you to compare).
+
+UNINSTALL
+Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
+module files and asks before deleting your 2FA data.
+Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
+
+KNOWN LIMITS (v0.1)
+See DIAL2FA.RLN.
