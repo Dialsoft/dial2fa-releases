@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.8
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.9
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.8.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.9.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -65,6 +65,12 @@ While the popup is up, pages and messages from other users are held off
 ("Hold msgs").  After the right code an "Authentication complete" box
 waits for any key ("Wait": KEY or NONE); wrong codes end in an "Access
 denied" box.  Box texts are in CNF, Edit Text Blocks.
+
+LOST DEVICE / RESET REQUESTS
+Users who lose their phone type one of their backup codes at the code
+prompt.  If they lost those too, set "Reset requests email" on the
+settings screen: the prompt then tells them to email you, and you
+clear their 2FA with U on the module page.
 
 FIRST TEST (safe order)
 Out of the box: mode is OPTIONAL; Sysop accounts must use 2FA but get
@@ -133,5 +139,5 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.8)
+KNOWN LIMITS (v0.9)
 See DIAL2FA.RLN.
