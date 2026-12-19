@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.6
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.7
 =========================================================================
 
 WHAT YOU NEED
@@ -14,12 +14,19 @@ OPTION A: INSTALLER (easiest)
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
    not continue while the BBS is running.
-4. Start the BBS.
+4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
+     DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
+5. Start the BBS.
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIAL2FA-v0.6.zip into C:\BBSV10, keeping folders.
-3. Start the BBS.
+2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
+   and delete C:\BBSV10\DIAL2FA.MCV.
+3. Unzip DIAL2FA-v0.7.zip into C:\BBSV10, keeping folders and
+   replacing the old files.
+4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
+     DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
+5. Start the BBS.
 
 WHAT GETS INSTALLED
 In C:\BBSV10 (the BBS only looks for modules here):
@@ -108,13 +115,19 @@ without DIAL2FA.KEY.
 
 UPGRADING
 Stop the BBS and run the newer DIAL2FA-Setup.exe.  Your data folder and
-your edited DIAL2FA.MSG are kept (the new MSG is saved as
-DIAL2FA\DIAL2FA.MSG.NEW for you to compare).
+your settings from the sysop screen (DIAL2FA.CFG) are kept.  Each DLL
+needs the DIAL2FA.MSG from its own release, so the installer merges:
+options you edited in CNF keep your text, new options are added, and
+options you never touched get the new defaults (DIAL2FA\DIALMRG.EXE,
+same rules as Galacticomm's MSG merge).  The old MSG is saved in
+DIAL2FA\BACKUP.
+If the DLL and MSG ever do not match, DIAL2FA stays off and the audit
+trail says "2FA OLD DIAL2FA.MSG".  Install the matching MSG to fix it.
 
 UNINSTALL
 Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.6)
+KNOWN LIMITS (v0.7)
 See DIAL2FA.RLN.
