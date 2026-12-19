@@ -5,7 +5,26 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
-## v0.1 (2026-12-19) First test release
+## v0.2 (2026-12-19) Startup crash fix
+
+Fixed
+- The BBS crashed at startup while loading DIAL2FA (exception at
+  800002CD), so the module never registered and did not appear in the
+  Menu Tree pick list. Cause: the v0.1 DLL was linked so that none of
+  its calls into WGSERVER.EXE were connected. v0.2 is linked with a
+  different linker, and every release build is now checked for this
+  before it ships.
+
+Changed
+- DLL loads at its own base address (63C00000) instead of 10000000,
+  which WBTRV32.DLL already uses.
+- Version shown in the audit trail: "DIAL2FA v0.2".
+
+Known limits
+- Test release: not yet confirmed on a live board.
+- Do not use v0.1; it crashes the BBS at startup.
+
+## v0.1 (2026-12-19) First test release (BROKEN: crashes at startup, use v0.2)
 
 New
 - Two-factor login with time-based codes (TOTP, RFC 6238) from any
