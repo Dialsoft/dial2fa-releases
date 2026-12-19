@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.5
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.6
 =========================================================================
 
 WHAT YOU NEED
@@ -18,7 +18,7 @@ OPTION A: INSTALLER (easiest)
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
-2. Unzip DIAL2FA-v0.5.zip into C:\BBSV10, keeping folders.
+2. Unzip DIAL2FA-v0.6.zip into C:\BBSV10, keeping folders.
 3. Start the BBS.
 
 WHAT GETS INSTALLED
@@ -39,12 +39,21 @@ In the Menu Tree editor add a module page for "DIAL2FA Two-Factor Login",
 for example in your Account or Settings menu.  The BBS only loads the
 module, and so only asks for codes at logon, while a menu page uses it.
 Do not remove that page or 2FA stops being checked.
+If the module is missing from the offline Menu Tree editor's pick list,
+add the page with Menu Magician while the BBS is running.
 
 CHECK IT LOADED
 After adding the page, restart the BBS.  In the audit trail look for:
     2FA MODULE LOADED     (every start)
     2FA NEW KEY FILE      (first start only)
     2FA NEW DATABASE      (first start only)
+
+LOGON CODE POPUP
+ANSI callers are asked for their code in a popup box drawn over the
+screen.  Frame style, shadow, position, width, colours and title are on
+the sysop settings screen (C) and in CNF.  RIP callers get a RIP popup
+from the English/RIP version of the POPRIP text block, which you can
+redesign in RIPaint.  Turn "Popup at logon" off for the plain prompt.
 
 FIRST TEST (safe order)
 Out of the box: mode is OPTIONAL; Sysop accounts must use 2FA but get
@@ -107,5 +116,5 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.5)
+KNOWN LIMITS (v0.6)
 See DIAL2FA.RLN.
