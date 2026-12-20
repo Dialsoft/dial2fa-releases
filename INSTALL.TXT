@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.15
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.16
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.15.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.16.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -121,9 +121,28 @@ ACCESS RULES (settings page 3, P on the module page)
   "Few left" below            backup codes count that counts as few
   Remind at logon             tell users when few backup codes are left
   Recent log lines            0-12 events shown on the dashboard
+  Offer My Security           the M page for users
+  Fresh code / within         re-check before sensitive actions
 Required by class adds to mode REQUIRED, "Require sysops" and the
 Require key; the Exempt key, exempt classes and dashboard exemptions
 all skip the code.
+
+MY SECURITY (M on the module page, for every user)
+Shows the user's own 2FA status, when it was set up, the last logon
+with a code, backup codes left, wrong codes, this logon's time and
+address, recent addresses and trusted connections.  F <number> forgets
+one trusted connection, A forgets them all.  Turn the page off with
+"Offer My Security" on settings page 3.
+
+RE-CHECK (settings page 3)
+With "Fresh code before sensitive actions" on, a user with 2FA on types
+a current code before the sysop functions (C F P A I U L) and before
+forgetting trusted connections, unless they typed one in the last
+"within ... minutes" (0 = every time).  A logon through a trusted
+connection counts as no code yet.  Three wrong codes refuse the action;
+wrong codes also count toward the address guard.  The BBS gives modules
+no hook into other modules or the password change, so the re-check
+covers DIAL2FA's own sensitive actions.
 
 LOST DEVICE / RESET REQUESTS
 Users who lose their phone type one of their backup codes at the code
@@ -145,6 +164,7 @@ Out of the box: mode is OPTIONAL; Sysop accounts must use 2FA but get
      L  list users with 2FA
      F  settings page 2 (security features)   A  address guard
      P  settings page 3 (access rules)        I  dashboard
+     M  My Security (every user)
 5. Set up 2FA on your own Sysop account before the grace logons run out.
 
 SETTINGS
@@ -200,7 +220,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.15)
+KNOWN LIMITS (v0.16)
 See DIAL2FA.RLN.
 
 TESTING
