@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.14
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.15
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.14.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.15.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -105,6 +105,26 @@ clears expired entries, L lists again.  Kept in DIAL2FA\DIAL2FAB.DAT.
 Note: modules only hear about a logon after the password is accepted,
 so wrong passwords are not counted (the BBS's own lockout handles those).
 
+SYSOP DASHBOARD (I on the module page)
+One screen: users seen, how many have 2FA on (with an adoption bar),
+exempt users, accounts locked out now, users with few backup codes,
+all wrong codes, banned addresses, trusted connections, and the last
+"Recent log lines" events from DIAL2FA.LOG.  Commands, each followed by
+a User-ID:  R <user> resets their 2FA,  E <user> exempts them (or ends
+the exemption),  K <user> unlocks them.  L shows the screen again, X
+or ENTER goes back.  A user must have logged on once for E to find them.
+An exemption survives the user turning 2FA off or a reset.
+
+ACCESS RULES (settings page 3, P on the module page)
+  Classes that MUST use 2FA   class names, separated by spaces
+  Classes that are EXEMPT     never asked for a code (exempt wins)
+  "Few left" below            backup codes count that counts as few
+  Remind at logon             tell users when few backup codes are left
+  Recent log lines            0-12 events shown on the dashboard
+Required by class adds to mode REQUIRED, "Require sysops" and the
+Require key; the Exempt key, exempt classes and dashboard exemptions
+all skip the code.
+
 LOST DEVICE / RESET REQUESTS
 Users who lose their phone type one of their backup codes at the code
 prompt.  If they lost those too, set "Reset requests email" on the
@@ -123,6 +143,8 @@ Out of the box: mode is OPTIONAL; Sysop accounts must use 2FA but get
      C  settings screen (arrows to move, SPACE to change, SAVE + ENTER)
      U  reset a user's 2FA
      L  list users with 2FA
+     F  settings page 2 (security features)   A  address guard
+     P  settings page 3 (access rules)        I  dashboard
 5. Set up 2FA on your own Sysop account before the grace logons run out.
 
 SETTINGS
@@ -178,7 +200,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.14)
+KNOWN LIMITS (v0.15)
 See DIAL2FA.RLN.
 
 TESTING
