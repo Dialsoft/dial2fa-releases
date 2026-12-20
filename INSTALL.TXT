@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.11
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.12
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.11.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.12.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -151,5 +151,27 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.11)
+KNOWN LIMITS (v0.12)
 See DIAL2FA.RLN.
+
+TESTING
+Every build runs an automatic test suite before anything is packaged:
+the code generator is checked against the official RFC and FIPS test
+vectors, every popup and box is drawn at every size and position and
+checked to stay inside 80x24, the settings screen is checked against
+its field list, and every earlier DIAL2FA.MSG is upgraded with DIALMRG
+to prove sysop edits are kept.  A release is only built when all pass.
+
+SOURCES
+  RFC 6238 (TOTP), RFC 4226 (HOTP), RFC 2104 (HMAC), RFC 2202 (HMAC
+  test vectors), FIPS 180-4 (SHA-1), RFC 4648 (Base32)
+  Google Authenticator Key URI format (otpauth:// links in the QR code)
+  MBBS v10 module SDK and Developer's Guide (TheMajorBBS on GitHub)
+  MBBSEmu (MSG option numbering)
+  RIPscrip 1.54 specification (TeleGrafix)
+  QR codes: Project Nayuki QR Code generator library, MIT License,
+  https://www.nayuki.io/page/qr-code-generator-library
+
+CREDITS
+DIAL2FA is by Marc (Dialsoft), who designed it and tests it on a live
+board, and Claude (Anthropic AI), who wrote the code, builds and tests.
