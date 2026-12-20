@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.12
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.13
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.12.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.13.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -74,9 +74,23 @@ reminder" on).  When 2FA is required the box shows how many skips are
 left; once they are used up the second button becomes "Log off" (G).
 "Set it up now" goes straight into the QR code setup; in OPTIONAL and
 skip modes the user can still type X there to skip.  RIP callers get a
-RIP version with clickable buttons (OFFRIP text block).  CNF only:
-OFFER (on/off), box and button colours, the three keys (OFFKEYS), and
-GFXLF, a blank line before and after every box and the QR code.
+RIP version with clickable buttons (OFFRIP text block).  Its settings
+(on/off, colours, keys) are on settings page 2, with GFXLF, a blank
+line before and after every box and the QR code.
+
+SETTINGS PAGE 2: SECURITY FEATURES (key F on the module page)
+Trusted connections: set "Trust days" above 0 and users who type a good
+code can press T to skip the code from the same IP address for that
+many days (telnet callers only; "Max per user" connections each; sysops
+only if "Sysops may trust" is YES).  Turning 2FA off, new backup codes
+or a sysop reset forget them.  Off by default.
+Last logon: "Last logon <time> from <IP>" in the success box, or as a
+line of text when there is no box.
+Security emails (in-BBS email, "from" name configurable): a logon from
+an IP address not seen recently, wrong codes typed at logon, and any
+change to the user's 2FA (turned on or off, new backup codes, sysop
+reset, backup code used, account locked).
+Logon history and trusted connections are kept in DIAL2FA\DIAL2FAX.DAT.
 
 LOST DEVICE / RESET REQUESTS
 Users who lose their phone type one of their backup codes at the code
@@ -151,7 +165,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.12)
+KNOWN LIMITS (v0.13)
 See DIAL2FA.RLN.
 
 TESTING
