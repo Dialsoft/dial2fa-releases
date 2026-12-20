@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.13
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.14
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.13.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.14.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -91,6 +91,19 @@ an IP address not seen recently, wrong codes typed at logon, and any
 change to the user's 2FA (turned on or off, new backup codes, sysop
 reset, backup code used, account locked).
 Logon history and trusted connections are kept in DIAL2FA\DIAL2FAX.DAT.
+
+ADDRESS GUARD (settings page 2; list with A on the module page)
+Wrong codes are counted per IP address.  "Ban after" wrong codes within
+"within ... minutes" ban the address for "Ban lasts" minutes (0 = until
+you lift it).  A banned address is disconnected the moment it connects,
+before the logon prompt, and anyone already logging on from it is
+refused.  Addresses in "Never ban" (start of an address is enough, e.g.
+192.168.) are never banned; 127.0.0.1 is there by default.  Each new ban
+is emailed to "Email new bans to User-ID" and written to the audit trail.
+On the A screen: U <address> lifts a ban, A <address> bans by hand, C
+clears expired entries, L lists again.  Kept in DIAL2FA\DIAL2FAB.DAT.
+Note: modules only hear about a logon after the password is accepted,
+so wrong passwords are not counted (the BBS's own lockout handles those).
 
 LOST DEVICE / RESET REQUESTS
 Users who lose their phone type one of their backup codes at the code
@@ -165,7 +178,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.13)
+KNOWN LIMITS (v0.14)
 See DIAL2FA.RLN.
 
 TESTING
