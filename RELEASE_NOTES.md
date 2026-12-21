@@ -7,6 +7,18 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
+## v0.21 (2026-12-21) North American English
+
+Changed
+- Every screen, setting, help line, the install guide and these notes
+  now use North American English spelling (color, centered, canceled,
+  gray, behavior, enrollment and so on).
+- Includes the v0.20 sysop list of users with 2FA on (key L).
+
+Upgrade
+- DIAL2FA.MSG texts changed (layout unchanged, MSGVER 17). Setup.exe
+  merges it for you; texts you edited yourself are kept as they are.
+
 ## v0.20 (2026-12-21) List of users with 2FA on
 
 New
@@ -66,7 +78,7 @@ Upgrade
 ## v0.17 (2026-12-21) Setup screen in a window
 
 Fixed
-- "Setup cancelled" (and other lines) could be sent twice: the BBS
+- "Setup canceled" (and other lines) could be sent twice: the BBS
   keeps old text in its output buffer, so DIAL2FA now empties it after
   every send.
 - The BBS's "(N)onstop, (Q)uit, or (C)ontinue?" prompt no longer cuts
@@ -74,13 +86,13 @@ Fixed
 
 New
 - The setup screen clears and shows the QR code and the typed-out key
-  in a framed ANSI window (popup frame style and colours, title in the
+  in a framed ANSI window (popup frame style and colors, title in the
   top border), with the code prompt on the line under it. A wrong code
   draws the screen again instead of scrolling it.
 - RIP callers get the QR code drawn with RIP graphics in a RIP window,
   with the steps and key beside it.
 - The module menu, My Security, the dashboard, the backup codes and the
-  "Setup cancelled" message each start on a cleared screen.
+  "Setup canceled" message each start on a cleared screen.
 - Settings page 3 options: QR setup in a window, drawn with RIP.
 - The QR border is made thinner by itself when that lets the window
   fit; text beside a plain QR code is cut at column 79.
@@ -228,7 +240,7 @@ Unchanged
 
 New
 - Users who have not set up 2FA get a "Protect Your Account" box at
-  logon, in ANSI (double frame, shadow, coloured buttons) and in RIP
+  logon, in ANSI (double frame, shadow, colored buttons) and in RIP
   (with clickable buttons). Two choices: "Set it up now" (S or ENTER)
   or "Later" (L). No typing is echoed over the box and messages are
   held off while it is up.
@@ -308,7 +320,7 @@ New
 - RIP versions of the success and refusal boxes (POPRIPOK, POPRIPNO).
 - 6 new options on the settings screen and in CNF: hold messages, mask
   the code, success box on/off, wait for a key or not, success box and
-  refusal box colours. 9 new editable texts in CNF (box titles and lines).
+  refusal box colors. 9 new editable texts in CNF (box titles and lines).
 
 Changed
 - MSG layout version 8. The installer merges your CNF edits as before.
@@ -343,11 +355,11 @@ Changed
 
 New
 - The logon code prompt is a popup box drawn over the screen for ANSI
-  callers, with a title bar, the code field in its own colours, a message
+  callers, with a title bar, the code field in its own colors, a message
   line for wrong or reused codes, and an optional shadow.
 - 13 new sysop options (settings screen and CNF): popup on/off, frame
   style (SINGLE, DOUBLE, BLOCK), shadow, clear screen afterwards, row,
-  column, width, frame / text / background colours, code field colours,
+  column, width, frame / text / background colors, code field colors,
   and the title.
 - RIPscrip popup for RIP callers. The MSG file now has an English/RIP
   language column; the RIP popup is the English/RIP version of the POPRIP
