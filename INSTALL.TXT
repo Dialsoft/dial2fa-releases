@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.17
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.18
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.17.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.18.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -131,9 +131,11 @@ SETUP SCREEN
 Setup clears the screen and shows the QR code and the typed-out key in
 a framed window, in the frame style and colours of the logon popup,
 with the code prompt on the line under it.  A wrong code draws the
-screen again with a one-line "try again" prompt.  RIP callers get the
-QR code drawn with RIP graphics.  Options (settings page 3): "QR setup
-in a window" and "drawn with RIP".  The white border round the code
+screen again with a one-line "try again" prompt.  The window is 76
+columns wide: the BBS wraps any line that reaches the screen width.
+RIP callers get the same ANSI window; "drawn with RIP" (settings page
+3, off by default, not yet tried on a real RIP terminal) draws the QR
+code with RIP graphics instead.  The white border round the code
 (QR code border width) is made thinner by itself if that is what lets
 the window fit.  2FA screens never stop for the BBS's "(N)onstop,
 (Q)uit, or (C)ontinue?" prompt.
@@ -231,7 +233,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.17)
+KNOWN LIMITS (v0.18)
 See DIAL2FA.RLN.
 
 TESTING
