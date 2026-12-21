@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.16
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.17
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.16.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.17.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -127,6 +127,17 @@ Required by class adds to mode REQUIRED, "Require sysops" and the
 Require key; the Exempt key, exempt classes and dashboard exemptions
 all skip the code.
 
+SETUP SCREEN
+Setup clears the screen and shows the QR code and the typed-out key in
+a framed window, in the frame style and colours of the logon popup,
+with the code prompt on the line under it.  A wrong code draws the
+screen again with a one-line "try again" prompt.  RIP callers get the
+QR code drawn with RIP graphics.  Options (settings page 3): "QR setup
+in a window" and "drawn with RIP".  The white border round the code
+(QR code border width) is made thinner by itself if that is what lets
+the window fit.  2FA screens never stop for the BBS's "(N)onstop,
+(Q)uit, or (C)ontinue?" prompt.
+
 MY SECURITY (M on the module page, for every user)
 Shows the user's own 2FA status, when it was set up, the last logon
 with a code, backup codes left, wrong codes, this logon's time and
@@ -220,13 +231,15 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.16)
+KNOWN LIMITS (v0.17)
 See DIAL2FA.RLN.
 
 TESTING
 Every build runs an automatic test suite before anything is packaged:
 the code generator is checked against the official RFC and FIPS test
-vectors, every popup and box is drawn at every size and position and
+vectors, every QR setup screen (window, plain and RIP, many User-IDs,
+issuers and key lengths) is replayed on a virtual 80x24 terminal and
+640x350 RIP screen and its QR code read back with OpenCV, every popup and box is drawn at every size and position and
 checked to stay inside 80x24, the settings screen is checked against
 its field list, and every earlier DIAL2FA.MSG is upgraded with DIALMRG
 to prove sysop edits are kept.  A release is only built when all pass.
