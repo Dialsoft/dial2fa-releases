@@ -4,11 +4,11 @@
   "version": "0.19",
   "tag": "DIAL2FA-v0.19",
   "published": "2026-12-21",
-  "setup": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.19/DIAL2FA-v0.19-Setup.exe",
+  "setup": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v0.19/DIAL2FA-v0.19-Setup.exe",
   "setup_size": 285696,
-  "zip": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.19/DIAL2FA-v0.19.zip",
+  "zip": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v0.19/DIAL2FA-v0.19.zip",
   "zip_size": 130370,
-  "release": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/tag/DIAL2FA-v0.19",
-  "notes": "https://raw.githubusercontent.com/Dialsoft/dialsoft-bbs-releases/main/DIAL2FA/RELEASE_NOTES.md",
-  "install": "https://raw.githubusercontent.com/Dialsoft/dialsoft-bbs-releases/main/DIAL2FA/INSTALL.TXT"
+  "release": "https://github.com/Dialsoft/dial2fa-releases/releases/tag/DIAL2FA-v0.19",
+  "notes": "https://raw.githubusercontent.com/Dialsoft/dial2fa-releases/main/RELEASE_NOTES.md",
+  "install": "https://raw.githubusercontent.com/Dialsoft/dial2fa-releases/main/INSTALL.TXT"
 }
