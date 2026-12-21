@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.18
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.19
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.18.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.19.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -233,7 +233,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.18)
+KNOWN LIMITS (v0.19)
 See DIAL2FA.RLN.
 
 TESTING
