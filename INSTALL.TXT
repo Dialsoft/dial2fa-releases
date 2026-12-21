@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.24
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.25
 =========================================================================
 
 WHAT YOU NEED
@@ -22,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.24.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.25.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -77,6 +77,16 @@ skip modes the user can still type X there to skip.  RIP callers get a
 RIP version with clickable buttons (OFFRIP text block).  Its settings
 (on/off, colors, keys) are on settings page 2, with GFXLF, a blank
 line before and after every box and the QR code.
+
+MOVING AROUND THE SETTINGS PAGES
+There are three settings pages: C opens page 1 (Login Rules), F page 2
+(Security Features), P page 3 (Access & Screens).  Each page's title
+shows "Page X of 3".  The Exit field at the bottom works like the stock
+Worldgroup editors: press SPACE to pick SAVE, EDIT or QUIT, then ENTER.
+Two more choices turn pages without going back to the module page:
+NEXT saves this page and opens the next one, BACK saves and opens the
+one before (page 3 wraps to 1).  Ctrl-Q quits without saving, as in the
+stock editors.
 
 SETTINGS PAGE 2: SECURITY FEATURES (key F on the module page)
 Trusted connections: set "Trust days" above 0 and users who type a good
@@ -234,7 +244,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.24)
+KNOWN LIMITS (v0.25)
 See DIAL2FA.RLN.
 
 TESTING
