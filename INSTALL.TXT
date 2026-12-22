@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.25
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.26
 =========================================================================
 
 WHAT YOU NEED
@@ -13,16 +13,15 @@ OPTION A: INSTALLER (easiest)
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.  The installer will
-   not continue while the BBS is running.
-4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
-     DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
-5. Start the BBS.
+   not continue while the BBS is running.  When you upgrade, it keeps
+   your CNF text edits by itself.
+4. Start the BBS.
 
 OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.25.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.26.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -108,7 +107,7 @@ Wrong codes are counted per IP address.  "Ban after" wrong codes within
 you lift it).  A banned address is disconnected the moment it connects,
 before the logon prompt, and anyone already logging on from it is
 refused.  Addresses in "Never ban" (start of an address is enough, e.g.
-192.168.) are never banned; 127.0.0.1 is there by default.  Each new ban
+192.168., in whole numbers: 10.1 does not cover 10.10.x.x) are never banned; 127.0.0.1 is there by default.  Each new ban
 is emailed to "Email new bans to User-ID" and written to the audit trail.
 On the A screen: U <address> lifts a ban, A <address> bans by hand, C
 clears expired entries, L lists again.  Kept in DIAL2FA\DIAL2FAB.DAT.
@@ -234,7 +233,9 @@ your settings from the sysop screen (DIAL2FA.CFG) are kept.  Each DLL
 needs the DIAL2FA.MSG from its own release, so the installer merges:
 options you edited in CNF keep your text, new options are added, and
 options you never touched get the new defaults (DIAL2FA\DIALMRG.EXE,
-same rules as Galacticomm's MSG merge).  The old MSG is saved in
+same rules as Galacticomm's MSG merge).  A text you edited whose %s / %d
+placeholders no longer fit the new release is replaced by the new one;
+the installer lists those by name.  The old MSG is saved in
 DIAL2FA\BACKUP.
 If the DLL and MSG ever do not match, DIAL2FA stays off and the audit
 trail says "2FA OLD DIAL2FA.MSG".  Install the matching MSG to fix it.
@@ -244,7 +245,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.25)
+KNOWN LIMITS (v0.26)
 See DIAL2FA.RLN.
 
 TESTING
