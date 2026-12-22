@@ -7,6 +7,21 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
+## v0.27 (2026-12-22) Small corrections from a check against the v10 guides
+
+> Small corrections; nothing changes on screen
+
+Fixed
+- DIAL2FA.MDF said the module uses one Btrieve file. It uses three
+  (DIAL2FA.DAT, DIAL2FAX.DAT and DIAL2FAB.DAT).
+- Three texts were handed to the BBS from read-only memory, which the v10 guide
+  warns against. None was known to cause trouble.
+
+Changed
+- Every build now checks the source against the rules of the v10 Server
+  Developer's Guide and the GSBL Programmer's Guide that led to these fixes,
+  and the stand-in BBS used for testing enforces them too.
+
 ## v0.26 (2026-12-21) Code review: lockout gap closed, garbled screens fixed
 
 > Full code review: closes a way around the account lockout and fixes screens that showed raw text such as %s
