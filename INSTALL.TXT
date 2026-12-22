@@ -219,8 +219,12 @@ key for sysop functions (CFGKEY, default SYSOP), extra passphrase
 
 IF SOMEONE IS LOCKED OUT
 - One user: Sysop opens the module page, presses U, types the User-ID.
-- Yourself: stop the BBS, set 2FA mode to OFF in CNF, start the BBS,
-  reset your account with U, then set the mode back.
+- Yourself, with no phone and no backup codes: stop the BBS and open
+  DIAL2FA\DIAL2FA.CFG in Notepad (make it if it is not there).  Set or add
+  these two lines:   MODE=OFF   and   RECHK=NO
+  Start the BBS, log on, reset your own account with U, then put the 2FA
+  mode (page 1) and "Fresh code" (page 3) back and save.  Changing the
+  mode in CNF is not enough: settings saved on the sysop screen win.
 - Everything: stop the BBS and delete C:\BBSV10\DIAL2FA\DIAL2FA.DAT.
 
 BACKUP

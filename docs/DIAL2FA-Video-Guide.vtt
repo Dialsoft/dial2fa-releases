@@ -1,0 +1,182 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.557
+Welcome to DIAL2FA: two-factor login for The Major BBS, version 10.
+
+00:00:06.567 --> 00:00:10.084
+A password can be guessed, stolen, or reused.
+
+00:00:10.094 --> 00:00:15.897
+DIAL2FA asks for one more thing: a six-digit code from an app on the caller's
+phone.
+
+00:00:15.907 --> 00:00:19.723
+So a stolen password is not enough to get in.
+
+00:00:19.733 --> 00:00:22.252
+Installing takes a few minutes.
+
+00:00:22.262 --> 00:00:24.196
+Shut the BBS down completely.
+
+00:00:24.206 --> 00:00:28.890
+Run the setup program, check the folder, and click Install.
+
+00:00:28.900 --> 00:00:31.091
+One step is easy to miss.
+
+00:00:31.101 --> 00:00:36.133
+In the Menu Tree editor, add a module page for DIAL2FA Two-Factor Login.
+
+00:00:36.143 --> 00:00:40.054
+The BBS only loads the module while a menu page uses it.
+
+00:00:40.064 --> 00:00:45.690
+Then start the BBS, and look for 2FA MODULE LOADED in the audit trail.
+
+00:00:45.700 --> 00:00:47.351
+Now let's call in.
+
+00:00:47.361 --> 00:00:51.723
+After the password, a caller who has not set it up gets this box.
+
+00:00:51.733 --> 00:00:55.223
+Press S to set it up now, or L for later.
+
+00:00:55.233 --> 00:00:57.420
+Open an authenticator app.
+
+00:00:57.430 --> 00:01:01.853
+Google Authenticator, Microsoft Authenticator, and Authy all work.
+
+00:01:01.863 --> 00:01:05.010
+Scan the QR code, or type in the key beside it.
+
+00:01:05.020 --> 00:01:09.523
+Then type the six digits the app shows, and press Enter.
+
+00:01:09.533 --> 00:01:10.588
+That's it.
+
+00:01:10.598 --> 00:01:12.003
+Two-factor login is on.
+
+00:01:12.013 --> 00:01:13.664
+These are the backup codes.
+
+00:01:13.674 --> 00:01:16.555
+Each one works once, if the phone is ever lost.
+
+00:01:16.565 --> 00:01:20.757
+Write them down now, because they are never shown again.
+
+00:01:20.767 --> 00:01:23.620
+From now on, every logon asks for a code.
+
+00:01:23.630 --> 00:01:26.857
+Type the one on your phone, and you're in.
+
+00:01:26.867 --> 00:01:34.190
+If the sysop allows it, pressing T trusts this connection, so no code is needed from
+here for a while.
+
+00:01:34.200 --> 00:01:41.020
+Too many wrong codes, and the caller is disconnected, with a screen that explains
+why, and what to do next.
+
+00:01:41.030 --> 00:01:43.856
+Keep failing, and the account locks for a while.
+
+00:01:43.866 --> 00:01:46.923
+Hanging up early doesn't get around it.
+
+00:01:46.933 --> 00:01:49.671
+Callers can look after themselves.
+
+00:01:49.681 --> 00:01:53.322
+On the Two-Factor Login page, press M for My Security.
+
+00:01:53.332 --> 00:01:57.107
+It shows recent addresses, and every trusted connection.
+
+00:01:57.117 --> 00:02:00.957
+T tests the app, and B makes new backup codes.
+
+00:02:00.967 --> 00:02:04.190
+Sysops get more keys on the same page.
+
+00:02:04.200 --> 00:02:09.257
+Before any of them opens, DIAL2FA may ask for a fresh code.
+
+00:02:09.267 --> 00:02:12.557
+C, F, and P open the three settings pages.
+
+00:02:12.567 --> 00:02:15.272
+Changes take effect the moment you save.
+
+00:02:15.282 --> 00:02:18.869
+The most important one is the first: two-factor mode.
+
+00:02:18.879 --> 00:02:20.837
+Optional lets callers choose.
+
+00:02:20.847 --> 00:02:25.790
+Required makes everyone set it up, after a few skipped logons.
+
+00:02:25.800 --> 00:02:29.241
+While you're here, fill in the reset requests email.
+
+00:02:29.251 --> 00:02:33.457
+Callers who lose their phone will see it at the code prompt.
+
+00:02:33.467 --> 00:02:35.579
+Press I for the dashboard.
+
+00:02:35.589 --> 00:02:40.723
+See how many callers are protected, who is locked out, and what happened lately.
+
+00:02:40.733 --> 00:02:41.945
+K unlocks a caller.
+
+00:02:41.955 --> 00:02:43.523
+R resets one.
+
+00:02:43.533 --> 00:02:47.554
+Did somebody lose both their phone and their backup codes?
+
+00:02:47.564 --> 00:02:49.530
+Press U, and type their User-ID.
+
+00:02:49.540 --> 00:02:52.123
+Make sure it's really them, then answer Y.
+
+00:02:52.133 --> 00:02:56.390
+They can log on with their password, and set it up again.
+
+00:02:56.400 --> 00:03:01.564
+The address guard, on key A, blocks an address after too many wrong codes.
+
+00:03:01.574 --> 00:03:05.957
+Blocks run out by themselves, or you can lift one with U.
+
+00:03:05.967 --> 00:03:08.046
+Last, and this matters.
+
+00:03:08.056 --> 00:03:10.397
+Back up the whole DIAL2FA folder.
+
+00:03:10.407 --> 00:03:13.604
+The key file inside unlocks everyone's codes.
+
+00:03:13.614 --> 00:03:17.190
+Without it, everybody has to start over.
+
+00:03:17.200 --> 00:03:18.699
+That's DIAL2FA.
+
+00:03:18.709 --> 00:03:26.961
+The download, the sysop manual, and a short guide for your callers are free, on
+the DIAL2FA releases page on GitHub.
+
+00:03:26.971 --> 00:03:32.457
+Stay safe out there, and happy calling.

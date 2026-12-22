@@ -1,0 +1,36 @@
+TWO-FACTOR LOGIN: CALLER'S NOTES
+========================================================================
+
+This BBS can ask for a six-digit code from your phone after your password.
+Then nobody can get into your account with the password alone.
+
+SET IT UP (about a minute)
+ 1. Install a free authenticator app on your phone, such as Google
+    Authenticator, Microsoft Authenticator or Authy.
+ 2. Log on and press S in the "Protect Your Account" box.  No box?  Open
+    the Two-Factor Login page from the menus and press S.
+ 3. Scan the QR code with the app, or type in the key beside it.  Both
+    lines are one key.
+ 4. Type the six digits the app shows and press ENTER.
+ 5. Write down your backup codes.  They are shown only once.
+
+LOG ON
+ Type your password, then the code your app shows for this BBS.  Each
+ code lasts about 30 seconds and works once.
+
+IF SOMETHING GOES WRONG
+ Code always wrong?      Set your phone's clock to automatic.
+ "Code already used"?    Wait for the next code.
+ No phone with you?      Type one of your backup codes instead.
+ Lost phone and codes?   Write to the sysop for a reset.
+ Getting a new phone?    First press D on the Two-Factor Login page, then
+                         S to set it up on the new phone.
+ Account locked?         Wait for the lock to run out.  If you did not
+                         type the wrong codes, change your password.
+
+THE TWO-FACTOR LOGIN PAGE
+ S  Set up      T  Test a code      B  New backup codes
+ D  Turn off    M  My Security: recent addresses, trusted connections
+
+Never give a code to anyone, not even someone who says they are the
+sysop.  The sysop never needs it.
