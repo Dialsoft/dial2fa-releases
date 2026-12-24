@@ -1,4 +1,4 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.29.2
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.29.3
 =========================================================================
 
 WHAT YOU NEED
@@ -21,7 +21,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.29.2.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v0.29.3.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -53,8 +53,8 @@ add the page with Menu Magician while the BBS is running.
 
 CHECK IT LOADED
 After adding the page, restart the BBS.  In the audit trail look for:
-    2FA WAITING FOR SETUP (until the first-time setup is done)
-    2FA MODULE LOADED     (every start after that)
+    Dialsoft 2FA WAITING FOR SETUP (until first-time setup is done)
+    Dialsoft 2FA MODULE LOADED     (every start after that)
     2FA NEW KEY FILE      (first start only)
     2FA NEW DATABASE      (first start only, once per data file)
 
@@ -77,8 +77,8 @@ back, X leaves without changing anything.  W on the module page runs
 the wizard again at any time.
 Upgrading from an earlier version?  Nothing to do: a board with saved
 settings or with callers using 2FA counts as set up, and the audit
-trail says "2FA SETUP KEPT".  Callers who already have 2FA on are always
-asked for their code, even before the setup is done.
+trail says "Dialsoft 2FA SETUP KEPT".  Callers who already have 2FA
+on are always asked for their code, even before the setup is done.
 
 LOGON CODE POPUP
 ANSI callers are asked for their code in a popup box drawn over the
@@ -302,14 +302,15 @@ placeholders no longer fit the new release is replaced by the new one;
 the installer lists those by name.  The old MSG is saved in
 DIAL2FA\BACKUP.
 If the DLL and MSG ever do not match, DIAL2FA stays off and the audit
-trail says "2FA OLD DIAL2FA.MSG".  Install the matching MSG to fix it.
+trail says "Dialsoft 2FA OLD DIAL2FA.MSG".  Install the matching MSG
+to fix it.
 
 UNINSTALL
 Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.29.2)
+KNOWN LIMITS (v0.29.3)
 See DIAL2FA.RLN.
 
 TESTING
