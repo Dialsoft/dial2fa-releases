@@ -7,6 +7,108 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
+## v0.29.2 (2026-12-24) RIPscrip screens and clean logon boxes
+
+> RIP callers get RIPscrip windows with clickable choices everywhere, and every logon box leaves a clean screen
+
+RIP callers
+- **Every DIAL2FA page is now a RIPscrip window for RIP callers:** the module
+  menu, My Security, Test, Turn Off, new backup codes, the "You're All Set!"
+  page, the sysop pages and the first-time setup wizard. Before, only the
+  logon boxes and the goodbye windows were RIP; the rest showed ANSI windows.
+- **Menu choices are clickable.** Each "K  Label" choice has a frame around
+  its key, and clicking it sends the key and ENTER, just like typing it.
+- **Logon notes are RIP too** ("Trusted Connection", "No code this time" and
+  the others): a window at the top of the screen, with the logon carrying on
+  under it.
+- The code box, the success and refusal boxes and the "Protect Your Account"
+  box are wider, so a long line (the email line, "Press T to trust this
+  connection for 30 days") no longer runs past the right edge.
+- The settings screens (FSD) stay text, as FSD has no RIP version; DIAL2FA
+  now clears any RIP window before opening them.
+- **The code box is RIP for every RIP terminal.** DIAL2FA used to follow
+  only the caller's BBS language, so a RIP terminal that the BBS still had
+  on English/ANSI got the ANSI box. Now, if the terminal answered the BBS's
+  RIP check when the call came in, DIAL2FA uses its RIP screens even if the
+  BBS has not switched the language. The BBS's own screens are not changed.
+- DIAL2FA.LOG now has a `LOGON` line for each code logon. It names the
+  screens and the BBS language that logon used, and adds "RIP by vote" when
+  the RIP check answer alone chose RIP.
+
+Leaving the logon boxes
+- **Pressing L (later) on the setup box, and every other way out of a logon
+  box (code accepted, refused, setup skipped), now clears the screen.** RIP
+  callers also lose the box's graphics and mouse areas. Before, the box
+  stayed on screen and the BBS printed under or over it.
+- "Clear the screen after the popup?" (POPCLS) now defaults to YES. Upgrades
+  that never changed it get YES too.
+
+## v0.29.1 (2026-12-24) First-time setup and reminder schedule
+
+> Callers see nothing until the sysop finishes a short setup; reminders follow a schedule you choose
+
+First-time setup
+- **Callers see nothing of DIAL2FA until you finish a short setup.** On a new
+  install there is no offer box, no reminder and no setup screen for callers.
+  Callers who open the Two-Factor Login page are told it is coming soon.
+- **A setup wizard asks four questions:** the name callers see in their
+  authenticator app (it suggests your BBS title instead of "MyBBS"), whether
+  2FA is optional or required, the grace period if it is required, and how
+  often callers are reminded. A review page shows the answers, and nothing
+  changes for callers until you press Y.
+- The wizard opens when a sysop first visits the Two-Factor Login page. Until
+  then, sysops get a "Waiting for You" note at logon, and the audit trail says
+  `2FA WAITING FOR SETUP`. Press W on the module page to run it again at any
+  time.
+- **Upgrading boards keep working exactly as before.** A board with saved
+  settings or with callers already using 2FA counts as set up, and the audit
+  trail says `2FA SETUP KEPT`. Callers who already use 2FA are always asked
+  for their code, even before the setup is done.
+- The setup state is kept in the new file `DIAL2FA\DIAL2FA.SET`.
+
+Reminders and grace period
+- **Reminders on a schedule:** set how many times per week or per month a
+  caller without 2FA sees the setup box (settings page 1, "Logon reminder",
+  or the wizard). They are spread out evenly, so 2 per week means at most one
+  every three and a half days. 0 keeps the old behavior, a reminder at every
+  logon.
+- **Grace period in days:** the grace period can now count calendar days from
+  the first logon that showed the box, instead of logons. The box shows how
+  many days are left, and on the last day it shows at every logon.
+- New CNF options GRACEU, NAGTIMES and NAGPER. Their defaults (LOGONS, 0,
+  WEEK) keep an upgraded board working as before.
+
+Documentation
+- The manual has a new chapter on every file DIAL2FA creates (where it is,
+  what is in it, what happens if it is lost or damaged), and a disaster
+  recovery chapter: a lost or damaged key file, a damaged database, a lost
+  computer, a sysop who is locked out.
+
+Fixed
+- The status line on the Two-Factor Login page was cut off at the right edge.
+- The install guide named the wrong zip file.
+
+Testing
+- The screen tour walks through the first-time setup in ANSI and plain text,
+  the reminder schedule and a grace period in days, and now fails on any page
+  line that would be cut off at the right edge.
+- New logic checks cover the reminder spacing and the name check.
+- DIAL2FA.MSG layout version 22 (the installer merges your old MSG).
+
+## v0.28.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 0.28.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **It notices a running BBS**, waits until you have shut it down, and never replaces files under it. That also holds for a silent installation (`/S`).
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIAL2FA folder records what Setup did.
+- The module itself has not changed.
+
 ## v0.27 (2026-12-22) Small corrections from a check against the v10 guides
 
 > Small corrections; nothing changes on screen
