@@ -7,6 +7,162 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
+## v1.0.0 (2026-12-24) First release
+
+> Two-factor login for The Major BBS v10: authenticator-app codes, a QR code right on the screen, and every option yours to set
+
+DIAL2FA 1.0.0 is the first release for everyone.  It brings together all
+the work done since 0.27 (first-time setup wizard, reminders and
+grace period, RIP screens, the "Dialsoft 2FA" audit trail with switches)
+and, new in this build, centered, symmetrical screens:
+
+- Pages (Two-Factor Login, My Security, the setup wizard, dashboard, lists)
+  and the QR setup window are centered on the 80-column screen, with the
+  prompt under them lined up with the window's left edge.
+- Logon notes (trusted connection, no code this time, reminders, grace
+  period) are centered, with their titles centered in the border.
+- Choosing Later in the setup offer now shows a small centered "Set Up
+  Later" note instead of a plain line.
+- The goodbye countdown line is centered under the goodbye window.
+- The three settings screens are centered.  On page 1 the gap between
+  the two columns is 2 characters narrower so the page fits centered.
+- Pages open from their middle row outward.  Over a modem callers see
+  the window grow open; on telnet it simply appears.  Nothing waits, so
+  the BBS is never held up.
+- RIP: page and note windows have the same margin on both sides, text
+  is centered inside them, and window titles are centered, as in ANSI.
+- DIAL2FA.MSG layout version 24 (new option NTLATER).  Setup merges your
+  text edits as before.
+
+## v0.29.3 (2026-12-24) Audit trail as Dialsoft 2FA, with switches
+
+> Every DIAL2FA event in the audit trail, named "Dialsoft 2FA", with on/off switches for each kind
+
+Audit trail
+- **Entries now start with "Dialsoft 2FA"** (for example `Dialsoft 2FA
+  LOCKOUT`), so they are easy to spot and search. Before, they started with
+  "2FA".
+- **Every operation is logged.** New entries: each code logon (`LOGON`,
+  with the screens and language used), "Later" at the setup box (`LATER`),
+  a connection made trusted (`TRUST`), and a right test code (`TEST`).
+  Callers' changes, failures, lockouts, blocked addresses, sysop actions and
+  module start were already there.
+- **Switches:** "Log events to the audit trail" on settings page 1 turns
+  them all off. Four new switches on settings page 3 turn off one kind each:
+  logons, failures, caller changes, and sysop actions with module start. All
+  are YES by default. Entries saying DIAL2FA is off or damaged (old
+  DIAL2FA.MSG, damaged key file, settings page off) are always written,
+  because they are the only sign of the trouble.
+- Codes, backup codes and secret keys never appear in an entry. An entry
+  names the caller, and the address for logons and blocks.
+- The first-time setup wizard is logged as `WIZARD`. Before, it was logged
+  as `SETUP`, which also sent the sysop a "two-factor login turned on" email
+  by mistake.
+- DIAL2FA.MSG layout version 23 (four new options). The installer merges
+  the MSG as always.
+
+## v0.29.2 (2026-12-24) RIPscrip screens and clean logon boxes
+
+> RIP callers get RIPscrip windows with clickable choices everywhere, and every logon box leaves a clean screen
+
+RIP callers
+- **Every DIAL2FA page is now a RIPscrip window for RIP callers:** the module
+  menu, My Security, Test, Turn Off, new backup codes, the "You're All Set!"
+  page, the sysop pages and the first-time setup wizard. Before, only the
+  logon boxes and the goodbye windows were RIP; the rest showed ANSI windows.
+- **Menu choices are clickable.** Each "K  Label" choice has a frame around
+  its key, and clicking it sends the key and ENTER, just like typing it.
+- **Logon notes are RIP too** ("Trusted Connection", "No code this time" and
+  the others): a window at the top of the screen, with the logon carrying on
+  under it.
+- The code box, the success and refusal boxes and the "Protect Your Account"
+  box are wider, so a long line (the email line, "Press T to trust this
+  connection for 30 days") no longer runs past the right edge.
+- The settings screens (FSD) stay text, as FSD has no RIP version; DIAL2FA
+  now clears any RIP window before opening them.
+- **The code box is RIP for every RIP terminal.** DIAL2FA used to follow
+  only the caller's BBS language, so a RIP terminal that the BBS still had
+  on English/ANSI got the ANSI box. Now, if the terminal answered the BBS's
+  RIP check when the call came in, DIAL2FA uses its RIP screens even if the
+  BBS has not switched the language. The BBS's own screens are not changed.
+- DIAL2FA.LOG now has a `LOGON` line for each code logon. It names the
+  screens and the BBS language that logon used, and adds "RIP by vote" when
+  the RIP check answer alone chose RIP.
+
+Leaving the logon boxes
+- **Pressing L (later) on the setup box, and every other way out of a logon
+  box (code accepted, refused, setup skipped), now clears the screen.** RIP
+  callers also lose the box's graphics and mouse areas. Before, the box
+  stayed on screen and the BBS printed under or over it.
+- "Clear the screen after the popup?" (POPCLS) now defaults to YES. Upgrades
+  that never changed it get YES too.
+
+## v0.29.1 (2026-12-24) First-time setup and reminder schedule
+
+> Callers see nothing until the sysop finishes a short setup; reminders follow a schedule you choose
+
+First-time setup
+- **Callers see nothing of DIAL2FA until you finish a short setup.** On a new
+  install there is no offer box, no reminder and no setup screen for callers.
+  Callers who open the Two-Factor Login page are told it is coming soon.
+- **A setup wizard asks four questions:** the name callers see in their
+  authenticator app (it suggests your BBS title instead of "MyBBS"), whether
+  2FA is optional or required, the grace period if it is required, and how
+  often callers are reminded. A review page shows the answers, and nothing
+  changes for callers until you press Y.
+- The wizard opens when a sysop first visits the Two-Factor Login page. Until
+  then, sysops get a "Waiting for You" note at logon, and the audit trail says
+  `2FA WAITING FOR SETUP`. Press W on the module page to run it again at any
+  time.
+- **Upgrading boards keep working exactly as before.** A board with saved
+  settings or with callers already using 2FA counts as set up, and the audit
+  trail says `2FA SETUP KEPT`. Callers who already use 2FA are always asked
+  for their code, even before the setup is done.
+- The setup state is kept in the new file `DIAL2FA\DIAL2FA.SET`.
+
+Reminders and grace period
+- **Reminders on a schedule:** set how many times per week or per month a
+  caller without 2FA sees the setup box (settings page 1, "Logon reminder",
+  or the wizard). They are spread out evenly, so 2 per week means at most one
+  every three and a half days. 0 keeps the old behavior, a reminder at every
+  logon.
+- **Grace period in days:** the grace period can now count calendar days from
+  the first logon that showed the box, instead of logons. The box shows how
+  many days are left, and on the last day it shows at every logon.
+- New CNF options GRACEU, NAGTIMES and NAGPER. Their defaults (LOGONS, 0,
+  WEEK) keep an upgraded board working as before.
+
+Documentation
+- The manual has a new chapter on every file DIAL2FA creates (where it is,
+  what is in it, what happens if it is lost or damaged), and a disaster
+  recovery chapter: a lost or damaged key file, a damaged database, a lost
+  computer, a sysop who is locked out.
+
+Fixed
+- The status line on the Two-Factor Login page was cut off at the right edge.
+- The install guide named the wrong zip file.
+
+Testing
+- The screen tour walks through the first-time setup in ANSI and plain text,
+  the reminder schedule and a grace period in days, and now fails on any page
+  line that would be cut off at the right edge.
+- New logic checks cover the reminder spacing and the name check.
+- DIAL2FA.MSG layout version 22 (the installer merges your old MSG).
+
+## v0.28.1 (2026-12-24) New installer
+
+> A new installer and uninstaller, with the Dialsoft logo animation
+
+- Every build now has a revision number of its own, such as 0.28.1. The last
+  number goes up with each build, and the file name, the setup and uninstall
+  windows, Windows Settings, the program and these notes all show it.
+- **New installer.** It checks your folder as you type, finds the version you have, and says what to do next when it is done. Your settings and data are kept, as before.
+- **It notices a running BBS**, waits until you have shut it down, and never replaces files under it. That also holds for a silent installation (`/S`).
+- **New uninstaller.** It lists what goes and what stays. Your data is only deleted when you tick the box and confirm it.
+- **Listed in Windows Settings > Apps**, so you can remove it there too. For this, Setup now writes one registry entry.
+- `DIALINST.LOG` in the DIAL2FA folder records what Setup did.
+- The module itself has not changed.
+
 ## v0.27 (2026-12-22) Small corrections from a check against the v10 guides
 
 > Small corrections; nothing changes on screen

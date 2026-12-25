@@ -1,10 +1,10 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v0.27
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v1.0.0
 =========================================================================
 
 WHAT YOU NEED
 - The Major BBS v10 (default folder C:\BBSV10).
-- Nothing else.  DIAL2FA installs no runtimes, no Python, no registry
-  entries.  It only uses Windows' own system files and the BBS.
+- Nothing else.  DIAL2FA installs no runtimes and no Python.  Setup adds one
+  entry to Windows Settings > Apps, so you can uninstall it there.
 - Users need an authenticator app on their phone.
 
 OPTION A: INSTALLER (easiest)
@@ -21,7 +21,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v0.27.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v1.0.0.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -35,9 +35,12 @@ In C:\BBSV10 (the BBS only looks for modules here):
 In C:\BBSV10\DIAL2FA (everything else):
     DIAL2FA.TXT   this guide          DIAL2FA.RLN  release notes
     DIALUNIN.EXE  uninstaller (installer version only)
-Created by the module on first start:
-    DIAL2FA.DAT   user 2FA records    DIAL2FA.KEY  encryption key
-    DIAL2FA.CFG   settings saved from the sysop screen
+    DIALMRG.EXE   merges your old DIAL2FA.MSG on upgrades
+Created by the module (see FILES AND DISASTER RECOVERY below):
+    DIAL2FA.KEY   encryption key      DIAL2FA.DAT  user 2FA records
+    DIAL2FAX.DAT  logon history       DIAL2FAB.DAT address guard
+    DIAL2FA.CFG   settings saved on the sysop screens
+    DIAL2FA.SET   whether the first-time setup is done
     DIAL2FA.LOG   event log
 
 ADD IT TO THE MENU TREE (required)
@@ -50,9 +53,32 @@ add the page with Menu Magician while the BBS is running.
 
 CHECK IT LOADED
 After adding the page, restart the BBS.  In the audit trail look for:
-    2FA MODULE LOADED     (every start)
+    Dialsoft 2FA WAITING FOR SETUP (until first-time setup is done)
+    Dialsoft 2FA MODULE LOADED     (every start after that)
     2FA NEW KEY FILE      (first start only)
-    2FA NEW DATABASE      (first start only)
+    2FA NEW DATABASE      (first start only, once per data file)
+
+FIRST-TIME SETUP
+Callers see nothing of DIAL2FA until a sysop finishes its setup: no
+offer box, no reminder, no setup screen.  Callers who open the
+Two-Factor Login page are told it is coming soon.  Sysops get a
+"Waiting for You" note at logon.
+Log on as Sysop and open the Two-Factor Login page: the setup wizard
+starts by itself and asks four questions, one page each:
+  1. Name in the app: what callers see in their authenticator app.
+     It suggests your BBS title; "MyBBS" is only a placeholder.
+  2. Optional (callers choose) or Required (everyone must use it).
+  3. Required only: the grace period, in days (14) or logons (5L).
+  4. Reminders: how often callers without 2FA see the setup box,
+     like 2W (twice a week), 1M (once a month), A (every logon) or
+     N (never).  They are spread out evenly.
+The last page shows the answers; Y turns DIAL2FA on for callers, E goes
+back, X leaves without changing anything.  W on the module page runs
+the wizard again at any time.
+Upgrading from an earlier version?  Nothing to do: a board with saved
+settings or with callers using 2FA counts as set up, and the audit
+trail says "Dialsoft 2FA SETUP KEPT".  Callers who already have 2FA
+on are always asked for their code, even before the setup is done.
 
 LOGON CODE POPUP
 ANSI callers are asked for their code in a popup box drawn over the
@@ -196,7 +222,9 @@ Sysop screen (C) or CNF > Configuration Options > DIAL2FA:
   Require sysops     force 2FA for master-key accounts
   Require key        users with this key must use 2FA
   Exempt key         users with this key are never asked
-  Grace logons       logons allowed before setup is forced
+  Grace period       how long setup may be put off when required,
+                     counted in LOGONS or DAYS (from the first
+                     logon that showed the setup box)
   Code digits        6 or 8           Seconds per code   30 or 60
   Clock drift        steps accepted either side of now
   Block code reuse   a code can only log on once
@@ -204,7 +232,7 @@ Sysop screen (C) or CNF > Configuration Options > DIAL2FA:
   Wrong codes        allowed per logon before disconnect
   Lockout after      failed logons in a row (0 = never)
   Lockout minutes    how long a lockout lasts
-  Issuer name        name shown in the phone app (no spaces)
+  Issuer name        name shown in the phone app (20 characters)
   Show QR code       OFF / ANSI callers / ALWAYS
   QR style           BRIGHT (white on black) or BGWHITE
   QR border          blank border width
@@ -212,7 +240,9 @@ Sysop screen (C) or CNF > Configuration Options > DIAL2FA:
   Secret bytes       10-32 (20 recommended)
   Backup codes       on/off, how many, users may regenerate
   User disable       users may turn 2FA off when not required
-  Audit trail / Log file / Logon reminder
+  Audit trail / Log file
+  Logon reminder     on/off, then how many times per WEEK or MONTH
+                     (spread out evenly; 0 = at every logon)
 CNF only: data folder (DATADIR), let the screen override CNF (USEFSD),
 key for sysop functions (CFGKEY, default SYSOP), extra passphrase
 (ENCKEY - set once, never change).  All text is in Edit Text Blocks.
@@ -228,8 +258,38 @@ IF SOMEONE IS LOCKED OUT
 - Everything: stop the BBS and delete C:\BBSV10\DIAL2FA\DIAL2FA.DAT.
 
 BACKUP
-Back up the whole C:\BBSV10\DIAL2FA folder.  DIAL2FA.DAT is useless
-without DIAL2FA.KEY.
+Back up the whole C:\BBSV10\DIAL2FA folder and keep the copy private.
+DIAL2FA.DAT is useless without DIAL2FA.KEY, and the two together can
+reveal callers' 2FA secrets.
+
+FILES AND DISASTER RECOVERY
+All in C:\BBSV10\DIAL2FA unless DATADIR says otherwise.  The manual
+(DIAL2FA-Sysop-Manual.pdf) has the full chapter; in short:
+  DIAL2FA.KEY   The key that scrambles every caller's secret.  Lost:
+                DIAL2FA makes a new one at the next start, and every
+                caller's codes stop working ("2FA NEW KEY FILE").  Stop
+                the BBS and put the backup copy back.  Damaged: kept as
+                DIAL2FA.BAD ("2FA KEY FILE DAMAGED"); restore the
+                backup the same way.  Locked by a backup or virus scan
+                at startup: the BBS stops after 10 seconds with "cannot
+                read DIAL2FA.KEY"; close that program and start again.
+                DIAL2FA never overwrites a key file it cannot read.
+  DIAL2FA.DAT   Who has 2FA and their scrambled secrets.  Lost: a new
+                empty one is made and NOBODY is asked for a code until
+                they set it up again.  Restore the backup with its
+                matching DIAL2FA.KEY.
+  DIAL2FAX.DAT  Logon history, trusted connections, reminder dates.
+                Lost: harmless; callers type a code where they were
+                trusted and the "last logon" line starts over.
+  DIAL2FAB.DAT  Address guard.  Lost: blocked addresses are unblocked.
+  DIAL2FA.CFG   Settings saved on the sysop screens.  Lost: the CNF
+                values are used again; check them, or run W.
+  DIAL2FA.SET   First-time setup done.  Lost: rebuilt by itself (a
+                board with settings or 2FA users counts as set up).
+  DIAL2FA.LOG   Event log, never trimmed: rename or delete it any time.
+No backup of DIAL2FA.KEY?  Every caller with 2FA must start over: stop
+the BBS, delete DIAL2FA.DAT, start the BBS.  Tell callers first, and
+consider OPTIONAL mode for a while so nobody is forced in the meantime.
 
 UPGRADING
 Stop the BBS and run the newer DIAL2FA-Setup.exe.  Your data folder and
@@ -242,14 +302,15 @@ placeholders no longer fit the new release is replaced by the new one;
 the installer lists those by name.  The old MSG is saved in
 DIAL2FA\BACKUP.
 If the DLL and MSG ever do not match, DIAL2FA stays off and the audit
-trail says "2FA OLD DIAL2FA.MSG".  Install the matching MSG to fix it.
+trail says "Dialsoft 2FA OLD DIAL2FA.MSG".  Install the matching MSG
+to fix it.
 
 UNINSTALL
 Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v0.27)
+KNOWN LIMITS (v1.0.0)
 See DIAL2FA.RLN.
 
 TESTING
