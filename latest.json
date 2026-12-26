@@ -1,14 +1,14 @@
 {
   "name": "DIAL2FA",
   "description": "Two-factor (authenticator app) login with an ANSI QR setup screen",
-  "version": "1.0.0",
-  "tag": "DIAL2FA-v1.0.0",
-  "published": "2026-12-24",
-  "setup": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v1.0.0/DIAL2FA-v1.0.0-Setup.exe",
-  "setup_size": 430146,
-  "zip": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v1.0.0/DIAL2FA-v1.0.0.zip",
-  "zip_size": 173506,
-  "release": "https://github.com/Dialsoft/dial2fa-releases/releases/tag/DIAL2FA-v1.0.0",
+  "version": "1.0.1",
+  "tag": "DIAL2FA-v1.0.1",
+  "published": "2026-12-26",
+  "setup": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v1.0.1/DIAL2FA-v1.0.1-Setup.exe",
+  "setup_size": 432320,
+  "zip": "https://github.com/Dialsoft/dial2fa-releases/releases/download/DIAL2FA-v1.0.1/DIAL2FA-v1.0.1.zip",
+  "zip_size": 175670,
+  "release": "https://github.com/Dialsoft/dial2fa-releases/releases/tag/DIAL2FA-v1.0.1",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dial2fa-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dial2fa-releases/main/INSTALL.TXT"
 }
