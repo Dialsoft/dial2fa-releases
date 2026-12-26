@@ -7,6 +7,17 @@
 Newest first. Each `## vX.Y` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIAL2FA\DIAL2FA.RLN.
 
+## v1.0.2 (2026-12-26) A lockout that ends is over
+
+> After a lockout ends, one typing mistake no longer locks the account again
+
+- **Fixed: locked again after one wrong code.** The count of failed logons stayed
+  at the limit when a lockout ended, so the next failed logon locked the account
+  for the full time again. The count now starts over once the lockout has ended,
+  and it takes the number in **Lockout after** (5 by default) to lock it again.
+
+Your settings, codes and users stay as they are.
+
 ## v1.0.1 (2026-12-26) Settings pages fixed, codes over SSH
 
 > NEXT and BACK on the settings pages work, and DIALSSH can ask for the code
