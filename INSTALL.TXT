@@ -1,9 +1,10 @@
-DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v1.0.2
+DIAL2FA  Two-Factor Login for The Major BBS v10       Install Guide  v1.1.1
 =========================================================================
 
 WHAT YOU NEED
 - The Major BBS v10 (default folder C:\BBSV10).
-- Nothing else.  DIAL2FA installs no runtimes and no Python.  Setup adds one
+- Nothing else.  It uses GALTCPIP and GALDNS, which come with the BBS,
+  and installs no runtimes and no Python.  Setup adds one
   entry to Windows Settings > Apps, so you can uninstall it there.
 - Users need an authenticator app on their phone.
 
@@ -21,7 +22,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIAL2FA.MSG to C:\BBSV10\DIAL2FA\OLD.MSG
    and delete C:\BBSV10\DIAL2FA.MCV.
-3. Unzip DIAL2FA-v1.0.2.zip into C:\BBSV10, keeping folders and
+3. Unzip DIAL2FA-v1.1.1.zip into C:\BBSV10, keeping folders and
    replacing the old files.
 4. Upgrading and want to keep your CNF text edits?  In C:\BBSV10 run:
      DIAL2FA\DIALMRG DIAL2FA\OLD.MSG DIAL2FA.MSG DIAL2FA.MSG
@@ -39,6 +40,7 @@ In C:\BBSV10\DIAL2FA (everything else):
 Created by the module (see FILES AND DISASTER RECOVERY below):
     DIAL2FA.KEY   encryption key      DIAL2FA.DAT  user 2FA records
     DIAL2FAX.DAT  logon history       DIAL2FAB.DAT address guard
+    DIAL2FAP.DAT  passkeys (public keys only)
     DIAL2FA.CFG   settings saved on the sysop screens
     DIAL2FA.SET   whether the first-time setup is done
     DIAL2FA.LOG   event log
@@ -182,6 +184,20 @@ address, recent addresses and trusted connections.  F <number> forgets
 one trusted connection, A forgets them all.  Turn the page off with
 "Offer My Security" on settings page 3.
 
+PASSKEYS (key K; turn them on with P, settings page 3)
+With "Passkeys (key K)" on YES, users with 2FA on can add up to 5
+passkeys and log on with a fingerprint, face or PIN instead of a code,
+over Telnet and SSH.  The BBS shows a QR code and a link to
+https://dialsoft.com/passkey/, the user confirms there, and the logon
+goes on by itself.  Codes and backup codes keep working on the same
+screen.  "4 digits from the page": AWAY asks for them when phone and
+caller come from different addresses, ALWAYS every time.
+The BBS calls out to that page (HTTPS, port 443) and checks the passkey
+itself; no port is opened.  PKURL in CNF holds the address: passkeys
+work only on the website they were made for, so changing it means that
+everybody adds theirs again.  With DIALSSH, set its CODEAT to LOGON.
+Not tried with a real phone yet: try your own account first.
+
 RE-CHECK (settings page 3)
 With "Fresh code before sensitive actions" on, a user with 2FA on types
 a current code before the sysop functions (C F P A I U L) and before
@@ -282,6 +298,7 @@ All in C:\BBSV10\DIAL2FA unless DATADIR says otherwise.  The manual
                 Lost: harmless; callers type a code where they were
                 trusted and the "last logon" line starts over.
   DIAL2FAB.DAT  Address guard.  Lost: blocked addresses are unblocked.
+  DIAL2FAP.DAT  Passkeys.  Lost: users log on with a code and add theirs again.
   DIAL2FA.CFG   Settings saved on the sysop screens.  Lost: the CNF
                 values are used again; check them, or run W.
   DIAL2FA.SET   First-time setup done.  Lost: rebuilt by itself (a
@@ -310,7 +327,7 @@ Stop the BBS and run C:\BBSV10\DIAL2FA\DIALUNIN.EXE.  It removes the
 module files and asks before deleting your 2FA data.
 Zip install: delete DIAL2FA.DLL, .MDF, .MSG, .MCV and the DIAL2FA folder.
 
-KNOWN LIMITS (v1.0.2)
+KNOWN LIMITS (v1.1.1)
 See DIAL2FA.RLN.
 
 TESTING

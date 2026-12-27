@@ -18,6 +18,14 @@ LOG ON
  Type your password, then the code your app shows for this BBS.  Each
  code lasts about 30 seconds and works once.
 
+LOG ON WITH A PASSKEY (if this BBS offers it)
+ A fingerprint, face or PIN instead of a code.  On the Two-Factor Login
+ page press K, then A.  Scan the QR code or open the link, create the
+ passkey there, and type the 4 digits from the page on the BBS.  At your
+ next logon, scan or open the link and use it.  Codes keep working.
+ Open a link only when you are logging on yourself.  If somebody sends
+ you one, press "This isn't me".
+
 IF SOMETHING GOES WRONG
  Code always wrong?      Set your phone's clock to automatic.
  "Code already used"?    Wait for the next code.
@@ -30,7 +38,8 @@ IF SOMETHING GOES WRONG
 
 THE TWO-FACTOR LOGIN PAGE
  S  Set up      T  Test a code      B  New backup codes
- D  Turn off    M  My Security: recent addresses, trusted connections
+ K  Passkeys    D  Turn off
+ M  My Security: recent addresses, trusted connections
 
 Never give a code to anyone, not even someone who says they are the
 sysop.  The sysop never needs it.
