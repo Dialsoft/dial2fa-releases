@@ -19,7 +19,7 @@ Older versions: [all releases](https://github.com/Dialsoft/dial2fa-releases/rele
 
 - [Video guide](https://github.com/Dialsoft/dial2fa-releases/raw/main/docs/DIAL2FA-Video-Guide.mp4) (3½ minutes, with captions on screen)
 - [Sysop manual](https://github.com/Dialsoft/dial2fa-releases/raw/main/docs/DIAL2FA-Sysop-Manual.pdf) (PDF): installing, every setting, lost phones, backup, troubleshooting
-- [Caller guide](https://github.com/Dialsoft/dial2fa-releases/raw/main/docs/DIAL2FA-Caller-Guide.pdf) (PDF, 2 pages) to give to your callers
+- [Caller guide](https://github.com/Dialsoft/dial2fa-releases/raw/main/docs/DIAL2FA-Caller-Guide.pdf) (PDF, 3 pages) to give to your callers
 - [Caller notes](https://github.com/Dialsoft/dial2fa-releases/raw/main/docs/DIAL2FA-Caller-Notes.txt) (plain text) to post on your BBS
 - [Release notes, every version](RELEASE_NOTES.md)
 - [Install guide](INSTALL.TXT)
